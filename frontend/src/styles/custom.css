@@ -1,0 +1,239 @@
+/* ========== Color Variables ========== */
+/* Light theme (default) */
+:root {
+  --dominant-bg: #F5F7FA;
+  --secondary-bg: #2C3E50;
+  --accent-color: #FF6B35;
+  --accent-hover: #E55A2A;
+  --card-bg: #ffffff;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --navbar-text: rgba(255, 255, 255, 0.9);
+  --navbar-brand: #fff;
+  --dropdown-bg: #2C3E50;
+  --dropdown-item: rgba(255, 255, 255, 0.9);
+  --border-color: #dee2e6;
+}
+
+/* Dark theme overrides */
+body.dark {
+  --dominant-bg: #1a1a2e;
+  --secondary-bg: #16213e;
+  --accent-color: #e94560;
+  --accent-hover: #d63a55;
+  --card-bg: #0f3460;
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --navbar-text: #e0e0e0;
+  --navbar-brand: #e94560;
+  --dropdown-bg: #0f3460;
+  --dropdown-item: #e0e0e0;
+  --border-color: #2d2d44;
+}
+
+/* Apply background and text colors */
+body {
+  background-color: var(--dominant-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Override Bootstrap navbar background */
+.navbar.bg-dark {
+  background-color: var(--secondary-bg) !important;
+}
+
+/* Primary buttons – accent color */
+.btn-primary {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+/* Outline primary buttons */
+.btn-outline-primary {
+  color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--accent-color) !important;
+  color: #fff !important;
+}
+
+/* Success buttons – keep green */
+.btn-success {
+  background-color: #28A745 !important;
+  border-color: #28A745 !important;
+}
+
+/* Danger buttons – keep red */
+.btn-danger {
+  background-color: #DC3545 !important;
+  border-color: #DC3545 !important;
+}
+
+/* Navbar links */
+.navbar-dark .navbar-nav .nav-link {
+  color: var(--navbar-text);
+}
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+  color: var(--accent-color);
+}
+
+/* Brand/logo text */
+.navbar-dark .navbar-brand {
+  color: var(--navbar-brand);
+}
+.navbar-dark .navbar-brand:hover {
+  color: var(--accent-color);
+}
+
+/* Dropdown menu styling */
+.dropdown-menu {
+  background-color: var(--dropdown-bg);
+  border: none;
+}
+.dropdown-item {
+  color: var(--dropdown-item);
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+/* Cards */
+.card {
+  background-color: var(--card-bg);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.card-title {
+  color: var(--text-primary);
+}
+.card-text {
+  color: var(--text-secondary);
+}
+
+/* Seat selection buttons */
+.seat-btn {
+  width: 50px;
+  margin: 2px;
+}
+
+/* Booking confirmation page (ticket card) */
+.checkmark-circle {
+  width: 70px;
+  height: 70px;
+  background-color: #28a745;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+.checkmark {
+  font-size: 40px;
+  color: white;
+  font-weight: bold;
+}
+.ticket-card {
+  border: none;
+  border-radius: 20px;
+  background: var(--card-bg);
+  overflow: hidden;
+  position: relative;
+}
+.ticket-card::before,
+.ticket-card::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--dominant-bg);
+  border-radius: 50%;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ticket-card::after {
+  left: auto;
+  right: -15px;
+}
+.ticket-card .movie-title {
+  font-weight: 700;
+  color: var(--secondary-bg);
+  border-bottom: 2px dashed var(--border-color);
+  padding-bottom: 10px;
+}
+.ticket-info {
+  font-size: 1rem;
+}
+.ticket-info p {
+  margin-bottom: 0.25rem;
+}
+.badge {
+  font-size: 0.85rem;
+  padding: 0.5em 0.75em;
+}
+
+/* Brand logo image */
+.navbar-brand .navbar-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* Brand text styles */
+.navbar-brand .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.navbar-brand .brand-main {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  font-family: 'Segoe UI', 'Poppins', sans-serif;
+  transition: color 0.2s ease;
+}
+
+.navbar-brand .brand-tagline {
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.navbar-brand:hover .brand-main {
+  color: var(--accent-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar-brand .navbar-logo {
+    height: 35px;
+  }
+  .navbar-brand .brand-main {
+    font-size: 1.2rem;
+  }
+  .navbar-brand .brand-tagline {
+    font-size: 0.6rem;
+  }
+}
